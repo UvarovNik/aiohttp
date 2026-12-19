@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    container_name: aiohttp-announcements-api
+    ports:
+      - "8080:8080"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8080"
+      DATABASE_URL: "sqlite+aiosqlite:////app/data/app.db"
+      SECRET_KEY: "${SECRET_KEY:-dev-secret-key}"
+      TOKEN_MAX_AGE: "${TOKEN_MAX_AGE:-3600}"
+    volumes:
+      - api_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  api_data:
